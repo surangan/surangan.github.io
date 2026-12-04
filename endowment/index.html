@@ -68,6 +68,10 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 .hex{position:absolute;aspect-ratio:1/1.1547;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);z-index:2}.hex img{width:100%;height:100%;object-fit:cover;display:block}
 #notes{position:fixed;left:16px;bottom:70px;max-width:min(560px,90vw);max-height:60vh;overflow:auto;background:#1E1428;border:1px solid #4A3A5C;border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.5;color:var(--mute);z-index:6;display:none}
 #notes.on{display:block}#notes h2{font:700 15px "Lato";color:var(--ink);margin:0 0 8px}#notes p{margin:0 0 6px}
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
+.half+.half{border-left:.25cqw solid var(--night)}
+.dip{position:absolute;bottom:10cqw;width:38cqw;margin:0;font-weight:300;font-size:3.2cqw;line-height:1.15;color:#fff;text-wrap:balance;z-index:2}
+.dip span{display:block;margin-top:1cqw;font-size:1.45cqw;font-weight:700;letter-spacing:.02em;color:var(--lilac)}
 </style>
 </head>
 <body>
@@ -113,9 +117,18 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 </div></section>
 
 <section class="wrap"><div class="s" data-step="5">
+<div class="half" style="left:0"><video class="vbg" muted loop playsinline preload="metadata" poster="media/dance_poster.jpg" aria-label="Deaf girls in costume dance on the SoundFloor at their school"><source src="media/dance.mp4" type="video/mp4"></video></div>
+<div class="half" style="right:0"><video class="vbg" muted loop playsinline preload="metadata" poster="media/swim_poster.jpg" aria-label="The SwimSight start light turns amber, then green, and deaf swimmers dive in"><source src="media/swim.mp4" type="video/mp4"></video></div>
+<div class="scrim" style="background:linear-gradient(0deg,rgba(18,11,24,.95) 0%,rgba(18,11,24,.7) 30%,rgba(18,11,24,0) 55%),linear-gradient(180deg,rgba(18,11,24,.9) 0%,rgba(18,11,24,.55) 12%,rgba(18,11,24,0) 26%)"></div>
+<p class="k">5 · Then many lives</p>
+<p class="dip" style="left:6cqw">Deaf children dance to music they feel.<span>SoundFloor, Sri Lanka</span></p>
+<p class="dip" style="left:56cqw">Deaf swimmers start on a light they see.<span>SwimSight, Singapore</span></p>
+</div></section>
+
+<section class="wrap"><div class="s" data-step="-1">
 <div class="bg kb"><img src="img/hero.jpg" alt="People wearing the lab's devices, connected by streams of light"></div>
 <div class="scrim" style="background:linear-gradient(90deg,rgba(18,11,24,.95) 0%,rgba(18,11,24,.8) 36%,rgba(18,11,24,.1) 62%,rgba(18,11,24,0) 100%)"></div>
-<p class="k">5 · Then many lives</p>
+<p class="k">MuSS-Bits</p>
 <p class="t" style="width:40cqw;font-size:4.6cqw">“The minute it started with its first beat I started crying.”</p>
 <p class="b" style="top:32cqw;width:36cqw">Marama Bowler, deaf since 19, feeling music again</p>
 </div></section>
@@ -153,8 +166,8 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 </div></section>
 
 <section class="wrap"><div class="s" data-step="-1">
-<div class="bg kb"><img src="img/prompto.jpg" alt="An older woman smiling as she uses one of the lab's devices" style="object-position:70% 40%"></div>
-<div class="scrim" style="background:linear-gradient(90deg,rgba(18,11,24,.92) 0%,rgba(18,11,24,.75) 40%,rgba(18,11,24,0) 70%)"></div>
+<div class="bg kb" style="left:46%"><img src="img/thumbs.jpg" alt="A girl in the Haptic Chair smiles and gives two thumbs up" style="object-position:50% 30%"></div>
+<div class="scrim" style="background:linear-gradient(90deg,#120B18 0%,#120B18 46%,rgba(18,11,24,0) 55%)"></div>
 <p class="t" style="top:10cqw;width:48cqw;font-size:10cqw;line-height:1">Donate</p>
 <p class="t" style="top:22.5cqw;width:48cqw;font-size:4.4cqw;white-space:nowrap;color:var(--lilac)">Change lives, forever</p>
 <p class="b" style="top:31cqw;width:44cqw;font-size:2cqw;color:var(--ink)"><a class="mail" href="mailto:suranga@ahlab.org">suranga@ahlab.org</a></p>
@@ -165,12 +178,14 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 <p>Slide 3: Metro NZ, 2018; SIGMM Records, 2017. Book and photo: en.intimidated.info.</p>
 <p>Slide 4: video from CNA's coverage of AiSee.</p>
 <p>Slide 5: quote from the Haptic Chair study, ACM CHI 2009. Video and daily use for 15 years: the lab's Haptic Chair film at Dr. Reijntjes School for the Deaf.</p>
-<p>Slide 6: Marama Bowler on MuSS-Bits, University of Auckland, 28 August 2019.</p>
-<p>Slide 7: Kiwrious brochure (4,200 sensors, 40 schools, 1,575+ inquiries). Classroom video: Panmure Bridge School, Auckland.</p>
-<p>Slide 8: iTILES user study report, Augmented Human Lab, NUS, December 2024 (therapist interview).</p>
-<p>Slide 9: 26 PhDs and 100+ researchers trained, lab records.</p>
-<p>Slide 10: AiSee gift from B.P. De Silva Holdings, NUS News, 5 February 2024. Video of Teresa Ng: SG Enable's AiSee film.</p>
-<p>Photos: ahlab.org and the lab's own deck.</aside>
+<p>Slide 6: SoundFloor at Dr. Reijntjes School for the Deaf, Sri Lanka (ahlab.org). SwimSight at the 2nd National Deaf Games, Singapore, 2016 (ahlab.org; Straits Times, 2017).</p>
+<p>Slide 7: Marama Bowler on MuSS-Bits, University of Auckland, 28 August 2019.</p>
+<p>Slide 8: Kiwrious brochure (4,200 sensors, 40 schools, 1,575+ inquiries). Classroom video: Panmure Bridge School, Auckland.</p>
+<p>Slide 9: iTILES user study report, Augmented Human Lab, NUS, December 2024 (therapist interview).</p>
+<p>Slide 10: 26 PhDs and 100+ researchers trained, lab records.</p>
+<p>Slide 11: AiSee gift from B.P. De Silva Holdings, NUS News, 5 February 2024. Video of Teresa Ng: SG Enable's AiSee film.</p>
+<p>Slide 12: still from the lab's Haptic Chair and SoundFloor film.</p>
+<p>Photos: ahlab.org and the lab's own deck.</p></aside>
 <nav class="ctl" aria-label="Slide controls"><button id="src" aria-expanded="false" style="font-size:13px;padding:0 14px">Sources</button><span id="n" aria-live="polite"></span><button id="p" aria-label="Previous slide">‹</button><button id="x" aria-label="Next slide">›</button></nav>
 <script>
 {
