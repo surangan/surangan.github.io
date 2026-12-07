@@ -132,6 +132,22 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 .tx .endow .e-more::before{background:repeating-linear-gradient(180deg,var(--lilac) 0 4px,transparent 4px 9px)}
 }
 
+.calc input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:clamp(24px,2.4cqw,40px);margin:0;background:transparent;cursor:pointer;touch-action:none}
+.calc input[type=range]::-webkit-slider-runnable-track{height:clamp(3px,.4cqw,7px);border-radius:99px;background:linear-gradient(90deg,var(--lilac) var(--p,55%),rgba(244,240,248,.22) var(--p,55%))}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:clamp(16px,1.9cqw,30px);height:clamp(16px,1.9cqw,30px);border-radius:50%;background:#fff;border:clamp(3px,.3cqw,5px) solid var(--lilac);margin-top:calc((clamp(3px,.4cqw,7px) - clamp(16px,1.9cqw,30px))/2);box-shadow:0 0 0 clamp(4px,.5cqw,8px) rgba(183,155,255,.2)}
+.calc input[type=range]::-moz-range-track{height:clamp(3px,.4cqw,7px);border-radius:99px;background:rgba(244,240,248,.22)}
+.calc input[type=range]::-moz-range-progress{height:clamp(3px,.4cqw,7px);border-radius:99px;background:var(--lilac)}
+.calc input[type=range]::-moz-range-thumb{width:clamp(12px,1.5cqw,24px);height:clamp(12px,1.5cqw,24px);border-radius:50%;background:#fff;border:clamp(3px,.3cqw,5px) solid var(--lilac);box-shadow:0 0 0 clamp(4px,.5cqw,8px) rgba(183,155,255,.2)}
+.calc input[type=range]:focus-visible{outline:2px solid var(--lilac);outline-offset:6px;border-radius:6px}
+.endow .e-cap input[type=range]{width:min(100%,30cqw);margin:.5cqw 0 .3cqw}
+@media(orientation:portrait){
+.tx .endow .e-cap input[type=range]{width:100%;height:40px;margin:2px 0 0}
+.tx .calc input[type=range]::-webkit-slider-runnable-track{height:6px}
+.tx .calc input[type=range]::-webkit-slider-thumb{width:28px;height:28px;border-width:4px;margin-top:-11px;box-shadow:0 0 0 6px rgba(183,155,255,.2)}
+.tx .calc input[type=range]::-moz-range-track,.tx .calc input[type=range]::-moz-range-progress{height:6px}
+.tx .calc input[type=range]::-moz-range-thumb{width:22px;height:22px;border-width:4px}
+}
+
 /* PHONES. Words for the portrait layout live in .tx: invisible on wide screens, a column under the picture on tall ones. */
 .tx{display:contents}
 .pth{display:none}
@@ -142,6 +158,12 @@ nav.ctl{right:10px;bottom:8px;gap:6px}
 .step-t i{line-height:1.25}
 .need-row{margin-top:1cqw}
 .calc>.calc-l{margin:0 0 .5cqw}
+.endow{top:15.8cqw}
+.endow .e-cap{padding-bottom:.6cqw}
+.endow .e-cap input[type=range]{margin:.2cqw 0 .1cqw}
+.endow .e-rate{padding-top:.2cqw;padding-bottom:.5cqw}
+.endow .e-years li{padding-top:.2cqw;padding-bottom:.2cqw}
+.endow .e-more{padding-top:.5cqw}
 }
 /* wide phones on their side: controls get their own column beside the slide */
 @media(orientation:landscape) and (max-height:500px) and (min-aspect-ratio:39/20){
@@ -331,7 +353,7 @@ nav.ctl{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom))}
 <p class="t" style="top:4.6cqw;width:40cqw;font-size:6.4cqw;line-height:1;white-space:nowrap;--pf:12.4cqw">How it works</p>
 <p class="t" style="top:11.6cqw;width:40cqw;font-size:3.2cqw;white-space:nowrap;color:var(--lilac);--pf:6.8cqw">Your gift is never spent.</p>
 <div class="calc endow">
-<div class="er e-cap"><b class="calc-amt" id="e-cap">S$2,500,000</b><span>Your gift, invested by NUS</span></div>
+<div class="er e-cap"><output class="calc-amt" id="e-cap" for="e-gift">S$2,500,000</output><input type="range" id="e-gift" min="0" max="20" step="1" value="11" aria-label="Your gift" aria-valuetext="S$2,500,000"><span>Your gift, invested by NUS</span></div>
 <p class="er e-rate">NUS guarantees <b>4%</b> a year</p>
 <ol class="e-years">
 <li class="er"><b class="e-yr">S$100,000</b><span>Year 1</span></li>
@@ -357,7 +379,7 @@ nav.ctl{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom))}
 <p>Slide 9: 26 PhDs and 100+ researchers trained, lab records.</p>
 <p>Slide 10: AiSee gift from B.P. De Silva Holdings, NUS News, 5 February 2024. Video: SG Enable's AiSee film.</p>
 <p>Slide 11: still from the lab's Haptic Chair and SoundFloor film. Figures are illustrative: assumes 4% of the endowment funds research each year, so endowment needed = yearly cost ÷ 4%. Approximate annual costs: research engineer S$90K, PhD student S$100K, research fellow S$130K.</p>
-<p>Slide 12: same photo as slide 11. NUS invests the gift and guarantees 4% of it a year for the lab's research; the figures follow the choice on slide 11 (S$2.5M and S$100,000 a year by default).</p>
+<p>Slide 12: same photo as slide 11. NUS invests the gift and guarantees 4% of it a year for the lab's research; the slider sets the gift from S$100K to S$25M, starting from the choice on slide 11 (S$2.5M and S$100,000 a year by default).</p>
 <p>Photos: ahlab.org and the lab's own deck.</p></aside>
 <nav class="ctl" aria-label="Slide controls"><button id="src" aria-expanded="false" style="font-size:13px;padding:0 14px">Sources</button><span id="n" aria-live="polite"></span><button id="p" aria-label="Previous slide">‹</button><button id="x" aria-label="Next slide">›</button></nav>
 <script>
@@ -410,11 +432,19 @@ document.getElementById('p').onclick=()=>go(cur-1);
 document.getElementById('x').onclick=()=>go(cur+1);
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea,.calc button'))return;if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
 }
+(()=>{const r=document.getElementById('e-gift');if(!r)return;
+const S=[1e5,1.5e5,2e5,2.5e5,3e5,4e5,5e5,7.5e5,1e6,1.5e6,2e6,2.5e6,3e6,4e6,5e6,7.5e6,1e7,1.25e7,1.5e7,2e7,2.5e7];
+r.max=S.length-1;
+const f=v=>'S$'+Math.round(v).toLocaleString('en-SG'),cap=document.getElementById('e-cap'),yrs=[...document.querySelectorAll('.e-yr')];
+const paint=g=>{cap.textContent=f(g);r.setAttribute('aria-valuetext',f(g));yrs.forEach(e=>e.textContent=f(g*.04));r.style.setProperty('--p',(r.value/(S.length-1)*100)+'%')};
+r.addEventListener('input',()=>paint(S[+r.value]));
+window.setGift=g=>{let k=0,d=Infinity;S.forEach((v,i)=>{const e=Math.abs(Math.log(v/g));if(e<d){d=e;k=i}});r.value=k;paint(g)};
+setGift(2.5e6)})();
 (()=>{const root=document.getElementById('pick');if(!root)return;
 const f=v=>'S$'+Math.round(v).toLocaleString('en-SG'),MAX=20,steps=[...root.querySelectorAll('.step')];
 const upd=()=>{let a=0;for(const st of steps){const n=+st.querySelector('output').value;a+=n*(+st.dataset.cost);st.querySelector('[data-d="-1"]').disabled=n<=0;st.querySelector('[data-d="1"]').disabled=n>=MAX}
 document.getElementById('need').textContent=f(a/.04);
-const g=a>0?a/.04:2.5e6,ec=document.getElementById('e-cap');if(ec){ec.textContent=f(g);document.querySelectorAll('.e-yr').forEach(e=>e.textContent=f(g*.04))}
+if(window.setGift)setGift(a>0?a/.04:2.5e6);
 document.getElementById('need-line').innerHTML=a>0?'Gives <b>'+f(a)+'</b> a year for research, forever, from <b>4%</b> endowment returns.':'Choose who you\u2019d like to support.'};
 for(const st of steps)st.addEventListener('click',e=>{const b=e.target.closest('.step-b');if(!b||b.disabled)return;const o=st.querySelector('output');o.value=Math.max(0,Math.min(MAX,(+o.value)+(+b.dataset.d)));upd()});
 upd()})();
