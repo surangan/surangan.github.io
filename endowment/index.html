@@ -72,6 +72,24 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 .half+.half{border-left:.25cqw solid var(--night)}
 .dip{position:absolute;bottom:10cqw;width:38cqw;margin:0;font-weight:300;font-size:3.2cqw;line-height:1.15;color:#fff;text-wrap:balance;z-index:2}
 .dip span{display:block;margin-top:1cqw;font-size:1.45cqw;font-weight:700;letter-spacing:.02em;color:var(--lilac)}
+.calc{position:absolute;left:6cqw;top:23cqw;width:38cqw;z-index:3;color:var(--ink)}
+.calc-l{display:block;font-size:1.3cqw;font-weight:700;color:var(--lilac)}
+.calc-amt{display:block;font-size:3.2cqw;font-weight:300;color:#fff;line-height:1.1;margin:.2cqw 0 .5cqw;font-variant-numeric:tabular-nums}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:clamp(24px,2.4cqw,40px);margin:0;background:transparent;cursor:pointer;touch-action:none}
+.calc input[type=range]::-webkit-slider-runnable-track{height:clamp(3px,.4cqw,7px);border-radius:99px;background:linear-gradient(90deg,var(--lilac) var(--p,55%),rgba(244,240,248,.22) var(--p,55%))}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:clamp(16px,1.9cqw,30px);height:clamp(16px,1.9cqw,30px);border-radius:50%;background:#fff;border:clamp(3px,.3cqw,5px) solid var(--lilac);margin-top:calc((clamp(3px,.4cqw,7px) - clamp(16px,1.9cqw,30px))/2);box-shadow:0 0 0 clamp(4px,.5cqw,8px) rgba(183,155,255,.2)}
+.calc input[type=range]::-moz-range-track{height:clamp(3px,.4cqw,7px);border-radius:99px;background:rgba(244,240,248,.22)}
+.calc input[type=range]::-moz-range-progress{height:clamp(3px,.4cqw,7px);border-radius:99px;background:var(--lilac)}
+.calc input[type=range]::-moz-range-thumb{width:clamp(12px,1.5cqw,24px);height:clamp(12px,1.5cqw,24px);border-radius:50%;background:#fff;border:clamp(3px,.3cqw,5px) solid var(--lilac);box-shadow:0 0 0 clamp(4px,.5cqw,8px) rgba(183,155,255,.2)}
+.calc input[type=range]:focus-visible{outline:2px solid var(--lilac);outline-offset:6px;border-radius:6px}
+.calc-ends{display:flex;justify-content:space-between;font-size:1.1cqw;color:var(--mute);margin-top:.1cqw}
+.calc-yr{margin:1cqw 0 .9cqw;font-size:1.5cqw;line-height:1.4;color:var(--mute)}
+.calc-yr b{font-weight:700;color:var(--lilac);font-size:2cqw;font-variant-numeric:tabular-nums}
+.calc-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2cqw}
+.calc-roles div{border-top:1px solid rgba(244,240,248,.22);padding-top:.6cqw}
+.calc-roles b{display:block;font-size:2.2cqw;font-weight:300;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
+.calc-roles span{display:block;font-size:1.2cqw;color:var(--ink);margin-top:.15cqw;line-height:1.25}
+.calc-roles i{display:block;font-style:normal;font-size:1.05cqw;color:var(--mute);margin-top:.3cqw}
 </style>
 </head>
 <body>
@@ -86,7 +104,7 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 
 
 <section class="wrap"><div class="s" data-step="1">
-<div class="bg" style="left:46%"><video class="vbg" muted loop playsinline preload="metadata" poster="media/gratitude2_poster.jpg" aria-label="Suranga speaking at a talk in front of a slide that reads Show Gratitude"><source src="media/gratitude2.mp4" type="video/mp4"></video></div>
+<div class="bg" style="left:46%"><video class="vbg" muted playsinline preload="metadata" poster="media/gratitude3_poster.jpg" aria-label="Suranga speaking at a talk in front of a slide that reads Show Gratitude"><source src="media/gratitude3.mp4" type="video/mp4"></video></div>
 <div class="scrim" style="background:linear-gradient(90deg,#120B18 0%,#120B18 46%,rgba(18,11,24,0) 50%)"></div>
 <p class="k">It backs a person</p>
 <p class="t" style="width:39cqw;font-size:4cqw">A scholarship brought a young man, raised on his mother's single income, to NUS.</p>
@@ -168,6 +186,27 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 <p class="b" style="top:40cqw;width:44cqw;font-size:2cqw;color:var(--ink)"><a class="mail" href="mailto:suranga@ahlab.org">suranga@ahlab.org</a></p>
 </div></section>
 
+<section class="wrap"><div class="s" data-step="-1">
+<div class="bg kb" style="left:46%"><img src="img/thumbs.jpg" alt="A girl in the Haptic Chair smiles and gives two thumbs up" style="object-position:50% 30%"></div>
+<div class="scrim" style="background:linear-gradient(90deg,#120B18 0%,#120B18 46%,rgba(18,11,24,0) 55%)"></div>
+<p class="t" style="top:4.6cqw;width:40cqw;font-size:6.4cqw;line-height:1">Donate</p>
+<p class="t" style="top:11.6cqw;width:40cqw;font-size:3.2cqw;white-space:nowrap;color:var(--lilac)">Change lives, forever</p>
+<p class="b" style="top:16.3cqw;width:38cqw;font-size:1.7cqw">A perpetual flow of funding from endowment returns.</p>
+<div class="calc">
+<label class="calc-l" for="gift">Your endowment gift</label>
+<output class="calc-amt" id="gift-out" for="gift">S$2,500,000</output>
+<input type="range" id="gift" min="0" max="20" step="1" value="11" aria-valuetext="S$2,500,000">
+<div class="calc-ends" aria-hidden="true"><span>S$100K</span><span>S$25M</span></div>
+<p class="calc-yr" aria-live="polite">At 4% a year, that's <b id="annual">S$100,000</b> for research, every year, forever.</p>
+<div class="calc-roles">
+<div><b id="r-re">1.1</b><span>research engineers</span><i>~S$90K a year each</i></div>
+<div><b id="r-phd">1</b><span>PhD student</span><i>~S$100K a year each</i></div>
+<div><b id="r-rf">9 months</b><span>of a research fellow</span><i>~S$130K a year each</i></div>
+</div>
+</div>
+<p class="b" style="top:51.4cqw;width:44cqw;font-size:1.8cqw;color:var(--ink)"><a class="mail" href="mailto:suranga@ahlab.org">suranga@ahlab.org</a></p>
+</div></section>
+
 </main>
 <aside id="notes" aria-label="Sources"><h2>Sources</h2>
 <p>Slide 1: moments from the lab's Haptic Chair film (2011), SG Enable's AiSee film (Claire Teo) and the MuSS-Bits award film (Sri Lanka).</p>
@@ -181,6 +220,7 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 <p>Slide 9: 26 PhDs and 100+ researchers trained, lab records.</p>
 <p>Slide 10: AiSee gift from B.P. De Silva Holdings, NUS News, 5 February 2024. Video: SG Enable's AiSee film.</p>
 <p>Slide 11: still from the lab's Haptic Chair and SoundFloor film.</p>
+<p>Slide 12: illustrative. Assumes 4% of the endowment funds research each year. Approximate annual costs: research engineer S$90K, PhD student S$100K, research fellow S$130K.</p>
 <p>Photos: ahlab.org and the lab's own deck.</p></aside>
 <nav class="ctl" aria-label="Slide controls"><button id="src" aria-expanded="false" style="font-size:13px;padding:0 14px">Sources</button><span id="n" aria-live="polite"></span><button id="p" aria-label="Previous slide">‹</button><button id="x" aria-label="Next slide">›</button></nav>
 <script>
@@ -217,8 +257,19 @@ document.querySelectorAll('video.vbg').forEach(v=>{v.muted=true;vio.observe(v)})
 const nb=document.getElementById('src'),nt=document.getElementById('notes');nb.onclick=()=>{const o=nt.classList.toggle('on');nb.setAttribute('aria-expanded',o)};
 document.getElementById('p').onclick=()=>go(cur-1);
 document.getElementById('x').onclick=()=>go(cur+1);
-document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
 }
+(()=>{const r=document.getElementById('gift');if(!r)return;
+const S=[1e5,1.5e5,2e5,2.5e5,3e5,4e5,5e5,7.5e5,1e6,1.5e6,2e6,2.5e6,3e6,4e6,5e6,7.5e6,1e7,1.25e7,1.5e7,2e7,2.5e7];
+r.max=S.length-1;
+const $=id=>document.getElementById(id),f=v=>'S$'+Math.round(v).toLocaleString('en-SG');
+const R=[['r-re',9e4,'research engineer','research engineers'],['r-phd',1e5,'PhD student','PhD students'],['r-rf',1.3e5,'research fellow','research fellows']];
+const show=()=>{const g=S[+r.value],a=g*.04;$('gift-out').textContent=f(g);r.setAttribute('aria-valuetext',f(g));$('annual').textContent=f(a);r.style.setProperty('--p',(r.value/(S.length-1)*100)+'%');
+for(const[id,c,one,many]of R){const el=$(id),x=a/c;let big,txt;
+if(x>=1){const k=x>=10?Math.round(x):Math.round(x*10)/10;big=String(k);txt=k===1?one:many}
+else{const m=x*12;if(m>=1){const mm=Math.round(m);big=mm+(mm===1?' month':' months')}else{const w=Math.max(1,Math.round(x*52));big=w+(w===1?' week':' weeks')}txt='of a '+one}
+el.textContent=big;el.nextElementSibling.textContent=txt}};
+r.addEventListener('input',show);show()})();
 </script>
 </body>
 </html>
