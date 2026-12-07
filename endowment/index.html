@@ -25,6 +25,7 @@ body{font:16px/1.5 "Lato",system-ui,sans-serif;color:var(--ink)}
 .deck{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
 .wrap{flex:0 0 100vw;height:100%;display:grid;place-items:center;scroll-snap-align:start}
+.wrap[hidden],#notes [hidden]{display:none!important}
 .s{position:relative;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:var(--night)}
 .bg{position:absolute;inset:0;overflow:hidden}
 .bg img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:60% 50%}
@@ -375,7 +376,7 @@ nav.ctl{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom))}
 </div>
 </div></section>
 
-<section class="wrap"><div class="s" data-step="-1">
+<section class="wrap" hidden><div class="s" data-step="-1">
 <div class="bg kb" style="left:46%;--mh:100cqw;--op:50% 30%"><img src="img/thumbs.jpg" alt="A girl in the Haptic Chair smiles and gives two thumbs up" style="object-position:50% 30%"></div>
 <div class="scrim" style="background:linear-gradient(90deg,#120B18 0%,#120B18 46%,rgba(18,11,24,0) 55%)"></div>
 <div class="tx">
@@ -434,8 +435,8 @@ nav.ctl{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom))}
 <p>Slide 8: iTILES user study report, Augmented Human Lab, NUS, December 2024 (therapist interview).</p>
 <p>Slide 9: 26 PhDs and 100+ researchers trained, lab records.</p>
 <p>Slide 10: AiSee gift from B.P. De Silva Holdings, NUS News, 5 February 2024. Video: SG Enable's AiSee film.</p>
-<p>Slide 11: still from the lab's Haptic Chair and SoundFloor film. Figures are illustrative: assumes 4% of the endowment funds research each year, so endowment needed = yearly cost ÷ 4%. Approximate annual costs: research engineer S$90K, PhD student S$100K, research fellow S$130K.</p>
-<p>Slide 12: project photos from the Haptic Chair film, the SG Enable AiSee film and iTILES. Each project team (research engineer ~S$90K, PhD student ~S$100K, research fellow ~S$130K) costs about S$320K a year, so an S$8M gift funds one team; the yearly amount fills roles in order (deaf, blind, autism). NUS invests the gift and guarantees 4% of it a year for the lab's research; the slider sets the gift from S$100K to S$25M, starting from the choice on slide 11 (S$2.5M and S$100,000 a year by default).</p>
+<p hidden>Slide 11: still from the lab's Haptic Chair and SoundFloor film. Figures are illustrative: assumes 4% of the endowment funds research each year, so endowment needed = yearly cost ÷ 4%. Approximate annual costs: research engineer S$90K, PhD student S$100K, research fellow S$130K.</p>
+<p>Slide 11: project photos from the Haptic Chair film, the SG Enable AiSee film and iTILES. Each project team (research engineer ~S$90K, PhD student ~S$100K, research fellow ~S$130K) costs about S$320K a year, so an S$8M gift funds one team; the yearly amount fills roles in order (deaf, blind, autism). NUS invests the gift and guarantees 4% of it a year for the lab's research; the slider sets the gift from S$100K to S$25M (S$2.5M and S$100,000 a year to start).</p>
 <p>Photos: ahlab.org and the lab's own deck.</p></aside>
 <nav class="ctl" aria-label="Slide controls"><button id="src" aria-expanded="false" style="font-size:13px;padding:0 14px">Sources</button><span id="n" aria-live="polite"></span><button id="p" aria-label="Previous slide">‹</button><button id="x" aria-label="Next slide">›</button></nav>
 <script>
@@ -473,7 +474,7 @@ for(const s of document.querySelectorAll('.s')){
   s.insertAdjacentHTML('beforeend',o+'</svg>');
   const tx=s.querySelector('.tx');if(tx)tx.insertAdjacentHTML('afterbegin',pth(k));
 }
-const deck=document.getElementById('deck'),slides=[...deck.children],n=document.getElementById('n');
+const deck=document.getElementById('deck'),slides=[...deck.children].filter(w=>!w.hidden),n=document.getElementById('n');
 let cur=0;
 const go=i=>{cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',block:'start',inline:'start'})};
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);e.target.querySelector('.s').classList.add('seen');n.textContent=(cur+1)+' / '+slides.length}},{root:deck,threshold:[.6]});
