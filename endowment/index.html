@@ -20,6 +20,7 @@ LAYOUT: one idea per slide, horizontal scroll-snap deck, arrow keys and buttons 
 :root{color-scheme:dark;--night:#120B18;--ink:#F4F0F8;--mute:#C9BED6;--violet:#6100FF;--lilac:#B79BFF}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#07040A;overflow:hidden}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font:16px/1.5 "Lato",system-ui,sans-serif;color:var(--ink)}
 .deck{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
@@ -31,9 +32,9 @@ body{font:16px/1.5 "Lato",system-ui,sans-serif;color:var(--ink)}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
 .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,11,24,.94) 0%,rgba(18,11,24,.78) 38%,rgba(18,11,24,.15) 72%,rgba(18,11,24,0) 100%)}
 .scrim.b{background:linear-gradient(0deg,rgba(18,11,24,.95) 0%,rgba(18,11,24,.55) 45%,rgba(18,11,24,.1) 100%)}
-.k{position:absolute;left:6cqw;top:5.5cqw;margin:0;font-size:1.45cqw;color:var(--lilac);font-weight:700;letter-spacing:.02em;z-index:2}
+.k{position:absolute;left:6cqw;top:5.5cqw;margin:0;font-size:max(1.45cqw,11px);color:var(--lilac);font-weight:700;letter-spacing:.02em;z-index:2}
 .t{position:absolute;left:6cqw;top:9.5cqw;margin:0;font-family:"Lato",sans-serif;font-weight:300;font-size:5.4cqw;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;z-index:2}
-.b{position:absolute;left:6cqw;margin:0;font-size:1.75cqw;line-height:1.45;color:var(--mute);text-wrap:pretty;z-index:2}
+.b{position:absolute;left:6cqw;margin:0;font-size:max(1.75cqw,12px);line-height:1.45;color:var(--mute);text-wrap:pretty;z-index:2}
 .b b{color:var(--ink);font-weight:700}
 .src{position:absolute;right:2.5cqw;top:2cqw;margin:0;font-size:1cqw;color:rgba(244,240,248,.55);z-index:2}
 .cap{position:absolute;left:0;right:0;bottom:0;padding:1.1cqw 1.3cqw;font-size:1.2cqw;line-height:1.35;background:linear-gradient(0deg,rgba(18,11,24,.9),rgba(18,11,24,0));color:var(--ink)}
@@ -53,7 +54,9 @@ svg.thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 .seen .grow{animation:draw 2.4s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 nav.ctl{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);z-index:5}
-nav.ctl button{font:400 18px "Lato",sans-serif;min-width:44px;min-height:44px;border-radius:999px;border:1px solid #4A3A5C;background:#120B18cc;color:var(--ink);cursor:pointer}
+nav.ctl button{font:400 18px "Lato",sans-serif;min-width:44px;min-height:44px;border-radius:999px;border:1px solid #4A3A5C;background:#120B18cc;color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#n{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:#120B18cc;color:var(--ink);font-variant-numeric:tabular-nums}
+#n:empty{display:none}
 nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.seen .bg.kb img{animation:none}.wall img{opacity:1;transition:none}.grow{stroke-dashoffset:0}.seen .grow{animation:none}}
 .imp{position:absolute;left:6cqw;right:6cqw;top:9cqw;bottom:6cqw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:1.2cqw}
@@ -64,125 +67,214 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 .mail{color:var(--lilac);text-decoration:underline;text-underline-offset:.25em}.mail:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:4px}
 .vbg{width:100%;height:100%;object-fit:cover;display:block}
 .nums{position:absolute;left:6cqw;display:flex;gap:3.6cqw;z-index:2}.nums div{display:flex;flex-direction:column}
-.nums b{font-weight:300;font-size:5.8cqw;line-height:1;color:#fff;letter-spacing:-.01em}.nums span{font-size:1.5cqw;color:var(--mute);margin-top:.7cqw}
+.nums b{font-weight:300;font-size:5.8cqw;line-height:1;color:#fff;letter-spacing:-.01em}.nums span{font-size:max(1.5cqw,10.5px);color:var(--mute);margin-top:.7cqw}
 .hex{position:absolute;aspect-ratio:1/1.1547;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);z-index:2}.hex img{width:100%;height:100%;object-fit:cover;display:block}
 #notes{position:fixed;left:16px;bottom:70px;max-width:min(560px,90vw);max-height:60vh;overflow:auto;background:#1E1428;border:1px solid #4A3A5C;border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.5;color:var(--mute);z-index:6;display:none}
 #notes.on{display:block}#notes h2{font:700 15px "Lato";color:var(--ink);margin:0 0 8px}#notes p{margin:0 0 6px}
 .half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
 .half+.half{border-left:.25cqw solid var(--night)}
 .dip{position:absolute;bottom:10cqw;width:38cqw;margin:0;font-weight:300;font-size:3.2cqw;line-height:1.15;color:#fff;text-wrap:balance;z-index:2}
-.dip span{display:block;margin-top:1cqw;font-size:1.45cqw;font-weight:700;letter-spacing:.02em;color:var(--lilac)}
+.dip span{display:block;margin-top:1cqw;font-size:max(1.45cqw,10.5px);font-weight:700;letter-spacing:.02em;color:var(--lilac)}
 .calc{position:absolute;left:6cqw;top:18.4cqw;width:38cqw;z-index:3;color:var(--ink)}
-.calc-l{display:block;font-size:1.3cqw;font-weight:700;color:var(--lilac)}
+.calc-l{display:block;font-size:max(1.3cqw,11px);font-weight:700;color:var(--lilac)}
 .calc-amt{display:block;font-size:3.2cqw;font-weight:300;color:#fff;line-height:1.1;margin:.2cqw 0 .5cqw;font-variant-numeric:tabular-nums}
-.calc-yr{margin:1.3cqw 0 1.6cqw;font-size:1.6cqw;line-height:1.45;color:var(--ink)}
-.calc-yr b{font-weight:700;color:var(--lilac);font-size:2cqw;font-variant-numeric:tabular-nums}
+.calc-yr{margin:1.3cqw 0 1.6cqw;font-size:max(1.6cqw,12px);line-height:1.45;color:var(--ink)}
+.calc-yr b{font-weight:700;color:var(--lilac);font-size:max(2cqw,13px);font-variant-numeric:tabular-nums}
 .steps{display:grid;margin-top:.7cqw}
 .need-row{display:flex;align-items:baseline;justify-content:space-between;gap:1cqw;margin-top:1.5cqw}
 .need-row .calc-l{margin:0}
 .need-row .calc-amt{margin:0}
 .step{display:flex;align-items:center;justify-content:space-between;gap:1cqw;padding:.45cqw 0;border-top:1px solid rgba(244,240,248,.16)}
 .step:last-child{border-bottom:1px solid rgba(244,240,248,.16)}
-.step-t span{display:block;font-size:1.6cqw;color:#fff;line-height:1.2}
-.step-t i{display:block;font-style:normal;font-size:1.1cqw;color:var(--mute);margin-top:.15cqw}
+.step-t span{display:block;font-size:max(1.6cqw,12px);color:#fff;line-height:1.2}
+.step-t i{display:block;font-style:normal;font-size:max(1.1cqw,10px);color:var(--mute);margin-top:.15cqw}
 .step-c{display:flex;align-items:center;gap:.8cqw}
-.step-c output{min-width:2.6cqw;text-align:center;font-size:2.2cqw;font-weight:300;color:#fff;font-variant-numeric:tabular-nums}
-.step-b{width:clamp(26px,2.6cqw,42px);height:clamp(26px,2.6cqw,42px);border-radius:50%;border:1.5px solid var(--lilac);background:transparent;color:var(--lilac);font:inherit;font-size:clamp(14px,1.6cqw,26px);line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
-.step-b:hover{background:rgba(183,155,255,.14)}
+.step-c output{min-width:2.6cqw;text-align:center;font-size:max(2.2cqw,16px);font-weight:300;color:#fff;font-variant-numeric:tabular-nums}
+.step-b{width:clamp(26px,2.6cqw,42px);height:clamp(26px,2.6cqw,42px);border-radius:50%;border:1.5px solid var(--lilac);background:transparent;color:var(--lilac);font:inherit;font-size:clamp(14px,1.6cqw,26px);line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.step-b::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.step-b:active:not(:disabled){background:rgba(183,155,255,.3)}
+@media(hover:hover){.step-b:hover{background:rgba(183,155,255,.14)}}
 .step-b:disabled{opacity:.3;cursor:default;background:transparent}
 .step-b:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+
+/* PHONES. Words for the portrait layout live in .tx: invisible on wide screens, a column under the picture on tall ones. */
+.tx{display:contents}
+.pth{display:none}
+@media(orientation:landscape) and (max-height:500px){
+nav.ctl{right:10px;bottom:8px;gap:6px}
+.calc{top:16.8cqw}
+.step{padding:.3cqw 0}
+.step-t i{line-height:1.25}
+.need-row{margin-top:1cqw}
+.calc>.calc-l{margin:0 0 .5cqw}
+}
+/* wide phones on their side: controls get their own column beside the slide */
+@media(orientation:landscape) and (max-height:500px) and (min-aspect-ratio:39/20){
+.wrap{padding-right:76px}
+.s{width:min(100vw - 76px,177.78vh);width:min(100vw - 76px,177.78dvh)}
+nav.ctl{top:0;bottom:0;right:0;width:76px;flex-direction:column;justify-content:center;gap:10px}
+#src{font-size:11px!important;padding:0 8px!important}
+#notes{bottom:12px;right:88px;left:auto;max-height:calc(100vh - 24px)}
+}
+@media(orientation:portrait){
+.deck{flex-direction:column;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.wrap{flex:0 0 100%;width:100%;height:100%;scroll-snap-stop:always}
+.s{width:100%;height:100%;aspect-ratio:auto;display:flex;flex-direction:column}
+.bg,.faces{position:relative;inset:auto!important;flex:1000 1 0;min-height:0;max-height:var(--mh,125cqw)}
+.bg::after,.faces::after{content:"";position:absolute;left:0;right:0;bottom:0;height:max(46%,180px);background:linear-gradient(0deg,var(--night) 0,rgba(18,11,24,.84) 44px,rgba(18,11,24,.45) 110px,rgba(18,11,24,0) 100%);pointer-events:none}
+.bg>img,.bg>video{object-position:var(--op,50% 50%)!important}
+.scrim,svg.thread{display:none}
+.faces{overflow:hidden;align-content:start;grid-template-columns:repeat(8,1fr);grid-auto-rows:calc(100cqw/8)}
+.tx{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;position:relative;z-index:3;flex:1 0 auto;width:100%;max-width:640px;align-self:center;container-type:inline-size;margin-top:-52px;padding:0 24px calc(80px + env(safe-area-inset-bottom))}
+.tx>:not(.pth){position:relative;inset:auto!important;width:auto!important;white-space:normal!important;text-align:left!important;margin:0}
+.tx>.pth{display:block;width:calc(100% + 48px);margin:0 -24px 10px;overflow:visible}
+.tx .k{font-size:min(4.2cqw,17px);margin-bottom:8px}
+.tx .t{font-size:min(var(--pf,9cqw),46px)!important;line-height:1.12}
+.tx .t+.t{margin-top:12px}
+.tx .b{font-size:min(var(--pb,4.8cqw),20px)!important;margin-top:12px;text-wrap:balance}
+.keep{white-space:nowrap}
+.tx .nums{margin-top:18px;gap:min(8cqw,48px)}
+.tx .nums b{font-size:min(10cqw,44px)}
+.tx .nums span{font-size:min(3.8cqw,15px);margin-top:4px}
+.bg .hex{right:16px!important;bottom:auto!important;top:16px;width:min(28%,150px)!important}
+/* two films, stacked */
+.duo .half{position:relative;inset:auto!important;width:100%;flex:1000 1 0;min-height:0}
+.duo .half+.half{border-left:0;border-top:3px solid var(--night)}
+.duo .half::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(18,11,24,0),rgba(18,11,24,.92));pointer-events:none}
+.duo .half>video{object-position:var(--op,50% 50%)}
+.duo .dip{left:24px!important;right:24px;bottom:16px;width:auto;font-size:min(6.4cqw,30px)}
+.duo .dip span{font-size:min(3.6cqw,16px);margin-top:6px}
+.duo .tx{margin-top:0;padding-top:12px}
+/* the ask */
+.tx .calc{align-self:stretch;margin-top:18px}
+.tx .calc-l{font-size:min(4.2cqw,17px)}
+.tx .steps{margin-top:6px}
+.tx .step{padding:6px 0;gap:12px}
+.tx .step-t span{font-size:min(5cqw,20px)}
+.tx .step-t i{font-size:min(3.7cqw,15px);margin-top:2px}
+.tx .step-c{gap:6px}
+.tx .step-c output{font-size:min(7.2cqw,28px);min-width:1.4em}
+.tx .step-b{width:42px;height:42px;font-size:22px}
+.tx .step-b::after{inset:-3px}
+.tx .need-row{margin-top:14px}
+.tx .need-row .calc-amt{font-size:min(9.6cqw,40px)}
+.tx .calc-yr{font-size:min(4.4cqw,18px)!important;margin-top:8px!important}
+.tx .calc-yr b{font-size:min(5cqw,21px)}
+nav.ctl{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom))}
+#src{margin-right:auto}
+#p,#x{transform:rotate(90deg)}
+#notes{left:16px;right:16px;max-width:none}
+}
 </style>
 </head>
 <body>
 <main class="deck" id="deck">
 
 <section class="wrap"><div class="s" data-step="0">
-<div class="bg"><video class="vbg" muted loop playsinline preload="metadata" poster="media/impact_poster.jpg" aria-label="Moments of joy: a deaf student in the Haptic Chair, a blind woman exploring with AiSee, deaf students drumming with MuSS-Bits"><source src="media/impact.mp4" type="video/mp4"></video></div>
+<div class="bg" style="--op:44% 50%"><video class="vbg" muted loop playsinline preload="metadata" poster="media/impact_poster.jpg" aria-label="Moments of joy: a deaf student in the Haptic Chair, a blind woman exploring with AiSee, deaf students drumming with MuSS-Bits"><source src="media/impact.mp4" type="video/mp4"></video></div>
 <div class="scrim" style="background:linear-gradient(0deg,rgba(18,11,24,.95) 0%,rgba(18,11,24,.8) 34%,rgba(18,11,24,0) 62%)"></div>
-<p class="t" style="top:auto;bottom:13.5cqw;font-size:6.4cqw;white-space:nowrap">What happens when you give?</p>
-<p class="b" style="top:auto;bottom:8.8cqw;width:70cqw;font-size:2.2cqw;color:var(--ink)">15 years. 100+ innovations. Thousands of lives.</p>
+<div class="tx">
+<p class="t" style="top:auto;bottom:13.5cqw;font-size:6.4cqw;white-space:nowrap;--pf:10cqw">What happens when you give?</p>
+<p class="b" style="top:auto;bottom:8.8cqw;width:70cqw;font-size:2.2cqw;color:var(--ink);--pb:5.2cqw">15 years. 100+ innovations. Thousands of lives.</p>
+</div>
 </div></section>
 
 
 <section class="wrap"><div class="s" data-step="1">
-<div class="bg" style="left:46%"><video class="vbg" muted playsinline preload="metadata" poster="media/gratitude3_poster.jpg" aria-label="Suranga speaking at a talk in front of a slide that reads Show Gratitude"><source src="media/gratitude4.mp4" type="video/mp4"></video></div>
+<div class="bg" style="left:46%;--mh:110cqw;--op:60% 50%"><video class="vbg" muted playsinline preload="metadata" poster="media/gratitude3_poster.jpg" aria-label="Suranga speaking at a talk in front of a slide that reads Show Gratitude"><source src="media/gratitude4.mp4" type="video/mp4"></video></div>
 <div class="scrim" style="background:linear-gradient(90deg,#120B18 0%,#120B18 46%,rgba(18,11,24,0) 50%)"></div>
+<div class="tx">
 <p class="k">It backs a person</p>
-<p class="t" style="width:39cqw;font-size:4cqw">A scholarship brought a young man, raised on his mother's single income, to NUS.</p>
-<p class="t" style="top:30cqw;width:40cqw;font-size:3.8cqw;color:var(--lilac)">He founded<br>Augmented Human Lab.</p>
+<p class="t" style="width:39cqw;font-size:4cqw;--pf:7.6cqw">A scholarship brought a young man, raised on his mother's single income, to NUS.</p>
+<p class="t" style="top:30cqw;width:40cqw;font-size:3.8cqw;color:var(--lilac);--pf:6.8cqw">He founded<br>Augmented Human Lab.</p>
+</div>
 </div></section>
 
 <section class="wrap"><div class="s" data-step="2">
 <div class="bg"><video class="vbg" muted loop playsinline preload="metadata" poster="media/seeing_poster.jpg" aria-label="A blind man tests the AiSee ring in a supermarket with Suranga beside him"><source src="media/seeing.mp4" type="video/mp4"></video></div>
 <div class="scrim" style="background:linear-gradient(0deg,rgba(18,11,24,.95) 0%,rgba(18,11,24,.75) 26%,rgba(18,11,24,0) 52%)"></div>
+<div class="tx">
 <p class="k" style="top:auto;bottom:14.5cqw">Real people, real problems</p>
 <p class="t" style="top:auto;bottom:7.6cqw;font-size:4.6cqw;white-space:nowrap">We design with people, not for them.</p>
+</div>
 </div></section>
 
 <section class="wrap"><div class="s" data-step="3">
-<div class="bg"><video class="vbg" muted loop playsinline preload="metadata" poster="media/haptic_poster.jpg" aria-label="Deaf students at Dr. Reijntjes School feeling music in the Haptic Chair"><source src="media/haptic.mp4" type="video/mp4"></video></div>
+<div class="bg" style="--op:80% 50%"><video class="vbg" muted loop playsinline preload="metadata" poster="media/haptic_poster.jpg" aria-label="Deaf students at Dr. Reijntjes School feeling music in the Haptic Chair"><source src="media/haptic.mp4" type="video/mp4"></video></div>
 <div class="scrim" style="background:linear-gradient(90deg,rgba(18,11,24,.95) 0%,rgba(18,11,24,.86) 30%,rgba(18,11,24,.2) 56%,rgba(18,11,24,0) 100%)"></div>
+<div class="tx">
 <p class="k">People try it</p>
 <p class="t" style="width:32cqw;font-size:5.2cqw">“Yes, I can hear from my legs!”</p>
 <p class="b" style="top:31cqw;width:28cqw">A deaf child in the Haptic Chair</p>
-<p class="b" style="top:36.5cqw;width:30cqw;font-size:2.4cqw;color:var(--lilac)">Used daily for 15 years.</p>
+<p class="b" style="top:36.5cqw;width:30cqw;font-size:2.4cqw;color:var(--lilac);--pb:5.8cqw">Used daily for 15 years.</p>
+</div>
 </div></section>
 
-<section class="wrap"><div class="s" data-step="4">
-<div class="half" style="left:0"><video class="vbg" muted loop playsinline preload="metadata" poster="media/dance_poster.jpg" aria-label="Deaf girls in costume dance on the SoundFloor at their school"><source src="media/dance.mp4" type="video/mp4"></video></div>
-<div class="half" style="right:0"><video class="vbg" muted loop playsinline preload="metadata" poster="media/swim_poster.jpg" aria-label="The SwimSight start light turns amber, then green, and deaf swimmers dive in"><source src="media/swim.mp4" type="video/mp4"></video></div>
+<section class="wrap"><div class="s duo" data-step="4">
+<div class="half" style="left:0;--op:50% 38%"><video class="vbg" muted loop playsinline preload="metadata" poster="media/dance_poster.jpg" aria-label="Deaf girls in costume dance on the SoundFloor at their school"><source src="media/dance.mp4" type="video/mp4"></video><p class="dip" style="left:6cqw">Deaf children dance to music they feel.<span>SoundFloor, Sri Lanka</span></p></div>
+<div class="half" style="right:0;--op:50% 42%"><video class="vbg" muted loop playsinline preload="metadata" poster="media/swim_poster.jpg" aria-label="The SwimSight start light turns amber, then green, and deaf swimmers dive in"><source src="media/swim.mp4" type="video/mp4"></video><p class="dip" style="left:5.75cqw">Deaf swimmers start on a light they see.<span>SwimSight, Singapore</span></p></div>
 <div class="scrim" style="background:linear-gradient(0deg,rgba(18,11,24,.95) 0%,rgba(18,11,24,.7) 30%,rgba(18,11,24,0) 55%),linear-gradient(180deg,rgba(18,11,24,.9) 0%,rgba(18,11,24,.55) 12%,rgba(18,11,24,0) 26%)"></div>
+<div class="tx">
 <p class="k">Then many lives</p>
-<p class="dip" style="left:6cqw">Deaf children dance to music they feel.<span>SoundFloor, Sri Lanka</span></p>
-<p class="dip" style="left:56cqw">Deaf swimmers start on a light they see.<span>SwimSight, Singapore</span></p>
+</div>
 </div></section>
 
 <section class="wrap"><div class="s" data-step="-1">
-<div class="bg kb"><img src="img/hero.jpg" alt="People wearing the lab's devices, connected by streams of light"></div>
+<div class="bg kb" style="--mh:115cqw;--op:47% 50%"><img src="img/hero.jpg" alt="People wearing the lab's devices, connected by streams of light"></div>
 <div class="scrim" style="background:linear-gradient(90deg,rgba(18,11,24,.95) 0%,rgba(18,11,24,.8) 36%,rgba(18,11,24,.1) 62%,rgba(18,11,24,0) 100%)"></div>
+<div class="tx">
 <p class="k">MuSS-Bits</p>
-<p class="t" style="width:40cqw;font-size:4.6cqw">“The minute it started with its first beat I started crying.”</p>
+<p class="t" style="width:40cqw;font-size:4.6cqw;--pf:8.2cqw">“The minute it started with its first beat I started crying.”</p>
 <p class="b" style="top:32cqw;width:36cqw">Marama Bowler, deaf since 19, feeling music again</p>
+</div>
 </div></section>
 
 <section class="wrap"><div class="s" data-step="-1">
-<div class="bg"><video class="vbg" muted loop playsinline preload="metadata" poster="media/kiwrious_poster.jpg" aria-label="Children at Panmure Bridge School exploring data with sensors"><source src="media/kiwrious.mp4" type="video/mp4"></video></div>
+<div class="bg"><video class="vbg" muted loop playsinline preload="metadata" poster="media/kiwrious_poster.jpg" aria-label="Children at Panmure Bridge School exploring data with sensors"><source src="media/kiwrious.mp4" type="video/mp4"></video><div class="hex" style="right:5cqw;bottom:8cqw;width:16cqw"><img src="img/kiwrious-hi.jpg" alt="Kiwrious sensors plugged into a phone"></div></div>
 <div class="scrim" style="background:linear-gradient(90deg,rgba(18,11,24,.95) 0%,rgba(18,11,24,.84) 40%,rgba(18,11,24,.25) 66%,rgba(18,11,24,0) 100%)"></div>
+<div class="tx">
 <p class="k">Kiwrious</p>
 <p class="t" style="width:42cqw;font-size:5.4cqw">Science in every child's hands.</p>
 <div class="nums" style="top:27cqw"><div><b>4,200</b><span>sensors</span></div><div><b>40</b><span>schools</span></div><div><b>1,575+</b><span>student inquiries</span></div></div>
-<div class="hex" style="right:5cqw;bottom:8cqw;width:16cqw"><img src="img/kiwrious-hi.jpg" alt="Kiwrious sensors plugged into a phone"></div>
+</div>
 </div></section>
 
 <section class="wrap"><div class="s" data-step="-1">
-<div class="bg" style="left:44%"><img src="img/itiles.jpg" alt="A child playing a memory game on iTILES floor tiles" style="object-position:55% 50%"></div>
+<div class="bg" style="left:44%;--op:52% 50%"><img src="img/itiles.jpg" alt="A child playing a memory game on iTILES floor tiles" style="object-position:55% 50%"></div>
 <div class="scrim" style="background:linear-gradient(90deg,#120B18 0%,#120B18 44%,rgba(18,11,24,0) 56%)"></div>
+<div class="tx">
 <p class="k">iTILES</p>
-<p class="t" style="width:35cqw;font-size:3.9cqw">“It gave a very good medium for the non-verbal kids to be as expressive as possible…”</p>
+<p class="t" style="width:35cqw;font-size:3.9cqw;--pf:7.4cqw">“It gave a very good medium for the non-verbal kids to be as expressive as possible…”</p>
 <p class="b" style="top:38cqw;width:34cqw">A therapist, special education school, Singapore</p>
+</div>
 </div></section>
 
 <section class="wrap"><div class="s" data-step="-1">
 <div class="faces" id="faces" aria-hidden="true"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,11,24,.96) 0%,rgba(18,11,24,.82) 42%,rgba(18,11,24,.3) 100%)"></div>
+<div class="scrim" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,11,24,.96) 0%,rgba(18,11,24,.82) 42%,rgba(18,11,24,.3) 100%)"></div>
+<div class="tx">
 <p class="k">The multiplier effect</p>
-<p class="t" style="width:48cqw;font-size:4.6cqw">We train researchers who go on to change lives too.</p>
-<p class="t" style="top:28cqw;width:46cqw;font-size:3.2cqw;color:var(--lilac)">26 PhDs. 100+ researchers in 15 years.</p>
+<p class="t" style="width:48cqw;font-size:4.6cqw;--pf:8.6cqw">We train researchers who go on to change lives too.</p>
+<p class="t" style="top:28cqw;width:46cqw;font-size:3.2cqw;color:var(--lilac);--pf:6.4cqw">26 PhDs. <span class="keep">100+ researchers</span> in 15 years.</p>
+</div>
 </div></section>
 
 <section class="wrap"><div class="s" data-step="10">
-<div class="bg"><video class="vbg" muted loop playsinline preload="metadata" poster="media/teresa_poster.jpg" aria-label="A blind woman asks AiSee what is in front of her at a museum"><source src="media/teresa.mp4" type="video/mp4"></video></div>
+<div class="bg" style="--op:44% 50%"><video class="vbg" muted loop playsinline preload="metadata" poster="media/teresa_poster.jpg" aria-label="A blind woman asks AiSee what is in front of her at a museum"><source src="media/teresa.mp4" type="video/mp4"></video></div>
 <div class="scrim" style="background:linear-gradient(270deg,rgba(18,11,24,.95) 0%,rgba(18,11,24,.8) 38%,rgba(18,11,24,.1) 62%,rgba(18,11,24,0) 100%)"></div>
+<div class="tx">
 <p class="k" style="left:auto;right:6cqw;text-align:right">It has happened before</p>
 <p class="t" style="left:auto;right:6cqw;width:40cqw;font-size:5cqw;text-align:right">One donor's gift backed AiSee.</p>
-<p class="t" style="left:auto;right:6cqw;top:24cqw;width:44cqw;font-size:3.6cqw;color:var(--lilac);text-align:right">Two years later, a blind user explores on her own.</p>
+<p class="t" style="left:auto;right:6cqw;top:24cqw;width:44cqw;font-size:3.6cqw;color:var(--lilac);text-align:right;--pf:6.8cqw">Two years later, a blind user explores on her own.</p>
+</div>
 </div></section>
 
 <section class="wrap"><div class="s" data-step="-1">
-<div class="bg kb" style="left:46%"><img src="img/thumbs.jpg" alt="A girl in the Haptic Chair smiles and gives two thumbs up" style="object-position:50% 30%"></div>
+<div class="bg kb" style="left:46%;--mh:100cqw;--op:50% 30%"><img src="img/thumbs.jpg" alt="A girl in the Haptic Chair smiles and gives two thumbs up" style="object-position:50% 30%"></div>
 <div class="scrim" style="background:linear-gradient(90deg,#120B18 0%,#120B18 46%,rgba(18,11,24,0) 55%)"></div>
-<p class="t" style="top:4.6cqw;width:40cqw;font-size:6.4cqw;line-height:1">Donate</p>
-<p class="t" style="top:11.6cqw;width:40cqw;font-size:3.2cqw;white-space:nowrap;color:var(--lilac)">Change lives, forever</p>
+<div class="tx">
+<p class="t" style="top:4.6cqw;width:40cqw;font-size:6.4cqw;line-height:1;--pf:12.4cqw">Donate</p>
+<p class="t" style="top:11.6cqw;width:40cqw;font-size:3.2cqw;white-space:nowrap;color:var(--lilac);--pf:6.8cqw">Change lives, forever</p>
 <div class="calc" id="pick">
 <p class="calc-l">Who would you like to support, every year?</p>
 <div class="steps">
@@ -193,7 +285,8 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 <div class="need-row"><p class="calc-l">Endowment needed</p><output class="calc-amt" id="need">S$2,500,000</output></div>
 <p class="calc-yr" id="need-line" aria-live="polite" style="margin:.9cqw 0 0">Gives <b>S$100,000</b> a year for research, forever, from <b>4%</b> endowment returns.</p>
 </div>
-<p class="b" style="top:51.2cqw;width:44cqw;font-size:1.8cqw;color:var(--ink)"><a class="mail" href="mailto:suranga@ahlab.org">suranga@ahlab.org</a></p>
+<p class="b" style="top:51.2cqw;width:44cqw;font-size:max(1.8cqw,12px);color:var(--ink);--pb:5.2cqw"><a class="mail" href="mailto:suranga@ahlab.org">suranga@ahlab.org</a></p>
+</div>
 </div></section>
 
 </main>
@@ -217,6 +310,17 @@ const PEOPLE=["adrian-robertson.jpg", "alaeddin-nassani.jpg", "alexandru-dancu.j
 const faces=document.getElementById('faces');
 const fx=[...PEOPLE,...PEOPLE].slice(0,144);
 faces.innerHTML=fx.map(f=>`<img src="img/p/${f}" alt="" loading="lazy">`).join('');
+const pth=k=>{const live='#B79BFF',faint='rgba(244,240,248,.35)';
+  if(k===10){const Y=184,ox=420;let o=`<svg class="pth" viewBox="0 0 1000 214" aria-hidden="true"><line x1="0" y1="${Y}" x2="${ox}" y2="${Y}" stroke="${live}" stroke-width="6"/>`;
+    for(let i=0;i<20;i++){const sx=520+((i*137)%9)*57,sy=16+((i*71)%176);
+      o+=`<path class="grow" d="M${ox} ${Y} C ${ox+150} ${Y}, ${sx-170} ${sy}, ${sx} ${sy}" fill="none" stroke="${live}" stroke-opacity=".55" stroke-width="3"/><circle cx="${sx}" cy="${sy}" r="${6+(i%3)*3}" fill="${live}"/>`}
+    return o+`<circle cx="${ox}" cy="${Y}" r="14" fill="${live}"/></svg>`}
+  const Y=30,a=62,b=938,x=j=>a+(b-a)*(j-1)/3;
+  let o=`<svg class="pth" viewBox="0 0 1000 60" aria-hidden="true"><line x1="0" y1="${Y}" x2="1000" y2="${Y}" stroke="${faint}" stroke-width="3" stroke-dasharray="4 12"/>`;
+  if(k===0)return o+`<circle cx="${a}" cy="${Y}" r="12" fill="${live}"/><circle cx="${a}" cy="${Y}" r="26" fill="none" stroke="${live}" stroke-opacity=".5" stroke-width="3"/></svg>`;
+  o+=`<line x1="0" y1="${Y}" x2="${x(k)}" y2="${Y}" stroke="${live}" stroke-width="6"/>`;
+  for(let j=1;j<=4;j++)o+=`<circle cx="${x(j)}" cy="${Y}" r="${j===k?13:6}" fill="${j<=k?live:faint}"/>`;
+  return o+`<circle cx="${x(k)}" cy="${Y}" r="26" fill="none" stroke="${live}" stroke-opacity=".5" stroke-width="3"/></svg>`};
 const Y=820,X0=110,X1=1490,last=4,xs=k=>X0+(X1-X0)*(k-1)/(last-1);
 for(const s of document.querySelectorAll('.s')){
   const k=+s.dataset.step;if(k<0)continue;
@@ -233,19 +337,22 @@ for(const s of document.querySelectorAll('.s')){
       o+=`<path class="grow" d="M${ox} ${Y} C ${ox+120} ${Y}, ${sx-160} ${sy}, ${sx} ${sy}" fill="none" stroke="${live}" stroke-opacity=".55" stroke-width="2"/><circle cx="${sx}" cy="${sy}" r="${4+(i%3)*2}" fill="${live}"/>`}
     o+=`<circle cx="${ox}" cy="${Y}" r="13" fill="${live}"/>`}
   s.insertAdjacentHTML('beforeend',o+'</svg>');
+  const tx=s.querySelector('.tx');if(tx)tx.insertAdjacentHTML('afterbegin',pth(k));
 }
 const deck=document.getElementById('deck'),slides=[...deck.children],n=document.getElementById('n');
 let cur=0;
-const go=i=>{cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',inline:'start'})};
+const go=i=>{cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',block:'start',inline:'start'})};
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);e.target.querySelector('.s').classList.add('seen');n.textContent=(cur+1)+' / '+slides.length}},{root:deck,threshold:[.6]});
 slides.forEach(s=>io.observe(s));
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vio=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&e.intersectionRatio>.5&&!rm){v.play().catch(()=>{})}else{v.pause()}}},{root:deck,threshold:[0,.5]});
 document.querySelectorAll('video.vbg').forEach(v=>{v.muted=true;vio.observe(v)});
 const nb=document.getElementById('src'),nt=document.getElementById('notes');nb.onclick=()=>{const o=nt.classList.toggle('on');nb.setAttribute('aria-expanded',o)};
+const pm=matchMedia('(orientation: portrait)'),keep=()=>slides[cur].scrollIntoView({block:'start',inline:'start'});
+pm.addEventListener?pm.addEventListener('change',keep):pm.addListener(keep);
 document.getElementById('p').onclick=()=>go(cur-1);
 document.getElementById('x').onclick=()=>go(cur+1);
-document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea,.calc button'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea,.calc button'))return;if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
 }
 (()=>{const root=document.getElementById('pick');if(!root)return;
 const f=v=>'S$'+Math.round(v).toLocaleString('en-SG'),MAX=20,steps=[...root.querySelectorAll('.step')];
