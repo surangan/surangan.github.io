@@ -191,6 +191,16 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 .ask .tx{margin-top:0;padding-top:16px}
 }
 
+@media(orientation:portrait) and (max-height:720px){
+.ask .pj{grid-template-columns:44px 1fr;column-gap:10px}
+.ask .pj-ph img{width:44px;height:44px}
+.ask .pj-cards{gap:7px}
+.ask .pj-h{margin-bottom:9px}
+.ask .proj{padding-top:12px}
+.ask .pj-c{margin-top:8px}
+.ask .tx{padding-top:12px}
+}
+@media(orientation:portrait) and (max-height:660px){.ask .pj-c{display:none}}
 @media(orientation:portrait) and (max-height:620px){
 .ask .pj-r,.ask .pj-c{display:none}
 .ask .pj{grid-template-columns:34px 1fr}
@@ -198,6 +208,29 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 .ask .pj-cards{gap:6px}
 .ask .pj-h{margin-bottom:8px}
 }
+/* the ask: one clear button to get in touch */
+.cta-p{position:absolute;left:6cqw;bottom:3.4cqw;margin:0;z-index:3}
+.cta{display:inline-flex;align-items:center;gap:.75em;height:max(3.5cqw,36px);padding:0 1.6em;border-radius:999px;background:var(--lilac);color:#120B18;font-weight:700;font-size:max(1.6cqw,13px);text-decoration:none;white-space:nowrap;transition:background .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cta svg{width:1.25em;height:1.25em;flex:0 0 auto}
+.cta:active{background:#a585ff}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(hover:hover){.cta:hover{background:#CDBBFF}}
+.ask .endow .e-years li{padding-top:.45cqw;padding-bottom:.45cqw}
+.ask .endow .e-cap{padding-bottom:1.2cqw}
+@media(orientation:landscape) and (max-height:500px){
+.ask .endow .e-years li:nth-child(3){display:none}
+.cta{height:32px}
+}
+@media(orientation:portrait){
+.tx>p.cta-p{align-self:stretch;margin-top:18px}
+.tx .cta{display:flex;justify-content:center;width:100%;height:50px;font-size:min(4.8cqw,18px)}
+}
+@media(orientation:portrait) and (max-height:620px){
+.tx>p.cta-p{margin-top:12px}
+.tx .cta{height:44px}
+.ask .tx .endow .e-cap span{display:none}
+}
+
 /* PHONES. Words for the portrait layout live in .tx: invisible on wide screens, a column under the picture on tall ones. */
 .tx{display:contents}
 .pth{display:none}
@@ -419,7 +452,7 @@ nav.ctl{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom))}
 </ol>
 <p class="er e-more">For research, forever</p>
 </div>
-<p class="b" style="top:51.2cqw;width:44cqw;font-size:max(1.8cqw,12px);color:var(--ink);--pb:5.2cqw"><a class="mail" href="mailto:suranga@ahlab.org">suranga@ahlab.org</a></p>
+<p class="cta-p"><a class="cta" id="cta" href="mailto:suranga@ahlab.org?subject=Gift%20to%20the%20Augmented%20Human%20Lab%20endowment"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact us</a></p>
 </div>
 </div></section>
 
@@ -495,8 +528,10 @@ r.max=S.length-1;
 const f=v=>'S$'+Math.round(v).toLocaleString('en-SG'),cap=document.getElementById('e-cap'),yrs=[...document.querySelectorAll('.e-yr')];
 const TEAM=[9e4,1e5,1.3e5],T=3.2e5,cards=[...document.querySelectorAll('.pj')],pa=document.getElementById('pj-a');
 const teams=a=>{if(pa)pa.textContent=f(a);cards.forEach((c,p)=>{const fp=Math.max(0,Math.min(1,(a-p*T)/T));c.style.setProperty('--g',(1-fp).toFixed(3));c.style.setProperty('--br',(.5+.5*fp).toFixed(3));c.querySelector('.pj-p').textContent=fp>=1?'Funded':fp>0?Math.max(1,Math.floor(fp*100))+'% funded':'';let off=p*T;c.querySelectorAll('.pj-r li').forEach((li,k)=>{const x=Math.max(0,Math.min(1,(a-off)/TEAM[k]));li.style.setProperty('--f',(x*100).toFixed(1)+'%');li.classList.toggle('on',x>=1);off+=TEAM[k]})})};
-const paint=g=>{cap.textContent=f(g);r.setAttribute('aria-valuetext',f(g));yrs.forEach(e=>e.textContent=f(g*.04));r.style.setProperty('--p',(r.value/(S.length-1)*100)+'%');teams(g*.04)};
-r.addEventListener('input',()=>paint(S[+r.value]));
+const cta=document.getElementById('cta');let moved=false;
+const mail=g=>{if(!cta)return;const body="Hi Suranga,\n\nI'd like to talk about a gift to the Augmented Human Lab endowment."+(moved?' I was looking at about '+f(g)+'.':'')+'\n\n';cta.href='mailto:suranga@ahlab.org?subject='+encodeURIComponent('Gift to the Augmented Human Lab endowment')+'&body='+encodeURIComponent(body)};
+const paint=g=>{mail(g);cap.textContent=f(g);r.setAttribute('aria-valuetext',f(g));yrs.forEach(e=>e.textContent=f(g*.04));r.style.setProperty('--p',(r.value/(S.length-1)*100)+'%');teams(g*.04)};
+r.addEventListener('input',()=>{moved=true;paint(S[+r.value])});
 window.setGift=g=>{let k=0,d=Infinity;S.forEach((v,i)=>{const e=Math.abs(Math.log(v/g));if(e<d){d=e;k=i}});r.value=k;paint(g)};
 setGift(2.5e6)})();
 (()=>{const root=document.getElementById('pick');if(!root)return;
