@@ -201,12 +201,23 @@ nav.ctl button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 .ask .tx{padding-top:12px}
 }
 @media(orientation:portrait) and (max-height:660px){.ask .pj-c{display:none}}
+@media(orientation:portrait) and (max-height:720px){
+.ask .pj-c{display:none}
+.ask .tx>.t:first-of-type{font-size:min(10.6cqw,40px)!important}
+}
+@media(orientation:portrait) and (max-height:680px){
+.ask .pj{grid-template-columns:38px 1fr}
+.ask .pj-ph img{width:38px;height:38px}
+}
+@media(orientation:portrait) and (max-height:650px){.ask .tx .endow .e-cap span{display:none}}
 @media(orientation:portrait) and (max-height:620px){
 .ask .pj-r,.ask .pj-c{display:none}
 .ask .pj{grid-template-columns:34px 1fr}
 .ask .pj-ph img{grid-row:auto;width:34px;height:34px;border-radius:6px}
 .ask .pj-cards{gap:6px}
 .ask .pj-h{margin-bottom:8px}
+.ask .pj-ph img{display:none}
+.ask .pj{grid-template-columns:1fr}
 }
 /* the ask: one clear button to get in touch */
 .cta-p{position:absolute;left:6cqw;bottom:3.4cqw;margin:0;z-index:3}
@@ -305,10 +316,81 @@ nav.ctl{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom))}
 #p,#x{transform:rotate(90deg)}
 #notes{left:16px;right:16px;max-width:none}
 }
+
+/* PROGRESS: one segment per slide, like stories. Fills as you go, always matches the counter. */
+.prog{position:fixed;left:16px;right:16px;top:10px;display:flex;gap:4px;z-index:5;pointer-events:none}
+.prog i{flex:1;height:3px;border-radius:2px;background:rgba(244,240,248,.25);overflow:hidden;position:relative}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--lilac);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.prog i.on::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.prog i::after{transition:none}}
+
+/* VISION BOARD: the donor's own plans, pinned up. One space left empty. */
+.vb{position:absolute;inset:0;overflow:hidden;background:radial-gradient(110% 90% at 72% 45%,#2a1d36 0%,#120B18 72%)}
+.vb::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(244,240,248,.06) 1px,transparent 1.3px);background-size:1.2cqw 1.2cqw}
+.pin-c{position:absolute;left:var(--x);top:var(--y);width:var(--w,15cqw);margin:0;padding:.6cqw .6cqw 0;background:#F7F3EC;border-radius:.2cqw;box-shadow:0 1.2cqw 2.4cqw rgba(0,0,0,.45);transform:rotate(var(--r,0deg));opacity:0}
+.seen .pin-c{animation:pinup .6s cubic-bezier(.2,.8,.3,1.2) forwards;animation-delay:calc(var(--i)*.22s + .2s)}
+@keyframes pinup{from{opacity:0;transform:translateY(-1.5cqw) rotate(var(--r,0deg)) scale(1.06)}to{opacity:1;transform:rotate(var(--r,0deg))}}
+.pin-c .ph{aspect-ratio:4/3;background:var(--bg);background-size:cover;background-position:center;border-radius:.1cqw;overflow:hidden}
+.pin-c .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pin-c figcaption{font-family:"Bradley Hand","Segoe Print","Chalkboard SE",cursive;font-size:max(1.35cqw,11px);color:#2b2230;text-align:center;padding:.5cqw 0 .7cqw;line-height:1.2}
+.pin-c::before{content:"";position:absolute;left:50%;top:-.6cqw;width:1.4cqw;height:1.4cqw;margin-left:-.7cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--pc,#E2574C) 32%,#6b1a14 100%);box-shadow:0 .3cqw .5cqw rgba(0,0,0,.5);z-index:2}
+.pin-c.empty{background:rgba(183,155,255,.06);box-shadow:none;outline:.18cqw dashed var(--lilac);outline-offset:-.18cqw}
+.pin-c.empty .ph{background:none;display:grid;place-items:center;color:var(--lilac);font-weight:300;font-size:5cqw;line-height:1}
+.pin-c.empty figcaption{color:var(--lilac);font-family:"Lato",sans-serif;font-weight:700;font-size:max(1.3cqw,11px)}
+.pin-c.empty::before{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#B79BFF 32%,#4b2a99 100%)}
+.seen .pin-c.empty{animation:pinup .6s cubic-bezier(.2,.8,.3,1.2) forwards,glow 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.22s + .2s),3s}
+@keyframes glow{50%{box-shadow:0 0 2.6cqw rgba(183,155,255,.5)}}
+@media(prefers-reduced-motion:reduce){.pin-c,.seen .pin-c,.seen .pin-c.empty{opacity:1;animation:none}}
+
+/* PAY IT FORWARD: his words, his book */
+.qt .bg img{object-fit:contain!important;object-position:50% 100%!important}
+.qt .book{position:absolute;right:3cqw;bottom:8.5cqw;width:9.5cqw;z-index:2;transform:rotate(4deg);filter:drop-shadow(0 1cqw 1.6cqw rgba(0,0,0,.55))}
+
+
+@media(orientation:portrait){
+.vb{position:relative;inset:auto!important;flex:1000 1 0;min-height:0;max-height:var(--mh,125cqw)}
+.pin-c{left:var(--px);top:var(--py);width:var(--pw,29cqw);padding:5px 5px 0}
+.pin-c figcaption{font-size:min(3.4cqw,14px);padding:4px 0 6px}
+.pin-c::before{width:12px;height:12px;margin-left:-6px;top:-5px}
+.pin-c.empty{outline-width:2px;outline-offset:-2px}
+.pin-c.empty .ph{font-size:12cqw}
+.pin-c.empty figcaption{font-size:min(3.2cqw,13px)}
+.qt .book{display:none}
+}
+
+
+/* slide 11: the faces arrive one by one, fast */
+.faces img{opacity:0}
+.seen .faces img{animation:facein .35s ease forwards;animation-delay:var(--d,0s)}
+@keyframes facein{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.faces img,.seen .faces img{opacity:1;animation:none}}
+
+/* donate: the 4%, every year, forever is the message, so it gets the space the years had */
+.ask .endow .e-rate{padding-top:1cqw;padding-bottom:1.4cqw;font-size:max(2.1cqw,13px);line-height:1.3;white-space:nowrap}
+.ask .endow .e-rate b{font-size:max(3cqw,17px)}
+.ask .endow .e-more{padding-top:1.2cqw;font-size:max(2.1cqw,13px)}
+@media(orientation:portrait){.ask .tx .endow .e-rate{font-size:min(5cqw,20px)}.ask .tx .endow .e-rate b{font-size:min(7cqw,28px)}.ask .tx .endow .e-more{font-size:min(5cqw,20px)}}
 </style>
 </head>
 <body>
 <main class="deck" id="deck">
+
+<section class="wrap"><div class="s" data-step="-1">
+<div class="vb" style="--mh:96cqw" aria-label="A vision board: pinned photos of a trip to Patagonia, sailing, an Ironman race, Kyoto in spring and a graduation, and one empty space">
+<figure class="pin-c" style="--i:0;--x:41%;--y:8%;--r:-4deg;--px:4%;--py:6%;--bg:linear-gradient(180deg,#8fb6dd 0%,#d9e4ee 42%,#7d8c99 43%,#4f5d6a 70%,#c9b38f 71%,#a88f6a 100%)"><div class="ph"><img src="img/vision/patagonia.jpg" alt="Mountains above a lake in Patagonia"></div><figcaption>Patagonia, 2027</figcaption></figure>
+<figure class="pin-c" style="--i:1;--x:59%;--y:5%;--r:3deg;--px:36%;--py:3%;--bg:linear-gradient(180deg,#9fd3f0 0%,#e8f4fb 50%,#1f6fa8 51%,#0d3d66 100%)"><div class="ph"><img src="img/vision/sail.jpg" alt="A white sailboat on a blue sea"></div><figcaption>Sail the Med</figcaption></figure>
+<figure class="pin-c" style="--i:2;--x:77%;--y:9%;--r:-2deg;--px:68%;--py:7%;--bg:linear-gradient(180deg,#ffb36b 0%,#ff7a59 45%,#6b3a5e 46%,#2b1d36 100%)"><div class="ph"><img src="img/vision/ride.jpg" alt="Triathletes racing on their bikes"></div><figcaption>Ironman Kona</figcaption></figure>
+<figure class="pin-c" style="--i:3;--x:42%;--y:52%;--r:3deg;--px:5%;--py:52%;--bg:linear-gradient(160deg,#ffd9e6 0%,#f4a9c4 45%,#8c5a73 100%)"><div class="ph"><img src="img/vision/kyoto.jpg" alt="A boat on a river lined with cherry blossoms"></div><figcaption>Kyoto in spring</figcaption></figure>
+<figure class="pin-c" style="--i:4;--x:79%;--y:53%;--r:-3deg;--px:67%;--py:54%;--bg:linear-gradient(180deg,#f5e3c3 0%,#e2b77c 55%,#7a5636 100%)"><div class="ph"><img src="img/vision/graduation.jpg" alt="Graduates throwing their caps in the air"></div><figcaption>Their graduation</figcaption></figure>
+<figure class="pin-c empty" style="--i:6;--x:59.5%;--y:47%;--r:0deg;--w:17cqw;--px:35.5%;--py:49%;--pw:30cqw"><div class="ph">+</div><figcaption>Something that outlives you</figcaption></figure>
+</div>
+<div class="tx">
+<p class="k">Your vision board</p>
+<p class="t" style="width:33cqw;font-size:4.4cqw;--pf:8.4cqw">The trips. The races. The milestones.</p>
+<p class="b" style="top:26.5cqw;width:30cqw">You've planned the life you want. One space is still empty.</p>
+<p class="t" style="top:36cqw;width:33cqw;font-size:3.2cqw;color:var(--lilac);--pf:6.6cqw">What will you leave behind?</p>
+</div>
+</div></section>
 
 <section class="wrap"><div class="s" data-step="0">
 <div class="bg" style="--op:44% 50%"><video class="vbg" muted loop playsinline preload="metadata" poster="media/impact_poster.jpg" aria-label="Moments of joy: a deaf student in the Haptic Chair, a blind woman exploring with AiSee, deaf students drumming with MuSS-Bits"><source src="media/impact.mp4" type="video/mp4"></video></div>
@@ -330,12 +412,23 @@ nav.ctl{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom))}
 </div>
 </div></section>
 
+<section class="wrap"><div class="s qt" data-step="-1">
+<div class="bg" style="left:58%;--mh:105cqw;--op:50% 100%;background:radial-gradient(70% 80% at 50% 75%,#2a1d36,#120B18 75%)"><img src="img/suranga-full.png" alt="Suranga Nanayakkara, founder of the Augmented Human Lab"></div>
+<img class="book" src="img/book.png" alt="Cover of Suranga's book, Intimidated? The lecture I never gave">
+<div class="tx">
+<p class="k">Pay it forward</p>
+<p class="t" style="top:11cqw;width:46cqw;font-size:3.6cqw;line-height:1.2;--pf:7.2cqw">“I am the sum of the kindness of all the people who have helped me… I must pay it forward.”</p>
+<p class="b" style="top:30cqw;width:44cqw">Suranga Nanayakkara, <i>Intimidated? The lecture I never gave</i></p>
+<p class="t" style="top:36cqw;width:44cqw;font-size:2.8cqw;color:var(--lilac);--pf:6.2cqw">Your gift keeps it going.</p>
+</div>
+</div></section>
+
 <section class="wrap"><div class="s" data-step="2">
 <div class="bg"><video class="vbg" muted loop playsinline preload="metadata" poster="media/seeing_poster.jpg" aria-label="A blind man tests the AiSee ring in a supermarket with Suranga beside him"><source src="media/seeing.mp4" type="video/mp4"></video></div>
 <div class="scrim" style="background:linear-gradient(0deg,rgba(18,11,24,.95) 0%,rgba(18,11,24,.75) 26%,rgba(18,11,24,0) 52%)"></div>
 <div class="tx">
 <p class="k" style="top:auto;bottom:14.5cqw">Real people, real problems</p>
-<p class="t" style="top:auto;bottom:7.6cqw;font-size:4.6cqw;white-space:nowrap">We design with people, not for them.</p>
+<p class="t" style="top:auto;bottom:7.6cqw;font-size:4.6cqw;white-space:nowrap">We design with them, for them.</p>
 </div>
 </div></section>
 
@@ -444,12 +537,7 @@ nav.ctl{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom))}
 <p class="t" style="top:11.6cqw;width:40cqw;font-size:3.2cqw;white-space:nowrap;color:var(--lilac);--pf:6.8cqw">Your gift is never spent.</p>
 <div class="calc endow">
 <div class="er e-cap"><output class="calc-amt" id="e-cap" for="e-gift">S$2,500,000</output><input type="range" id="e-gift" min="0" max="20" step="1" value="11" aria-label="Your gift" aria-valuetext="S$2,500,000"><span>Your gift, invested by NUS</span></div>
-<p class="er e-rate">NUS guarantees <b>4%</b> a year</p>
-<ol class="e-years">
-<li class="er"><b class="e-yr">S$100,000</b><span>Year 1</span></li>
-<li class="er"><b class="e-yr">S$100,000</b><span>Year 2</span></li>
-<li class="er"><b class="e-yr">S$100,000</b><span>Year 3</span></li>
-</ol>
+<p class="er e-rate">NUS guarantees <b>4%</b> of your gift<br>every year</p>
 <p class="er e-more">For research, forever</p>
 </div>
 <p class="cta-p"><a class="cta" id="cta" href="mailto:suranga@ahlab.org?subject=Gift%20to%20the%20Augmented%20Human%20Lab%20endowment"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact us</a></p>
@@ -458,18 +546,20 @@ nav.ctl{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom))}
 
 </main>
 <aside id="notes" aria-label="Sources"><h2>Sources</h2>
-<p>Slide 1: moments from the lab's Haptic Chair film (2011), SG Enable's AiSee film (Claire Teo) and the MuSS-Bits award film (Sri Lanka).</p>
-<p>Slide 2: Metro NZ, 2018; SIGMM Records, 2017; "About Suranga", en.intimidated.info. Video: Suranga's talk in Melbourne.</p>
-<p>Slide 3: video from CNA's coverage of AiSee.</p>
-<p>Slide 4: quote from the Haptic Chair study, ACM CHI 2009. Video and daily use for 15 years: the lab's Haptic Chair film at Dr. Reijntjes School for the Deaf.</p>
-<p>Slide 5: SoundFloor at Dr. Reijntjes School for the Deaf, Sri Lanka (ahlab.org). SwimSight at the 2nd National Deaf Games, Singapore, 2016 (ahlab.org; Straits Times, 2017).</p>
-<p>Slide 6: Marama Bowler on MuSS-Bits, University of Auckland, 28 August 2019.</p>
-<p>Slide 7: Kiwrious brochure (4,200 sensors, 40 schools, 1,575+ inquiries). Classroom video: Panmure Bridge School, Auckland.</p>
-<p>Slide 8: iTILES user study report, Augmented Human Lab, NUS, December 2024 (therapist interview).</p>
-<p>Slide 9: 26 PhDs and 100+ researchers trained, lab records.</p>
-<p>Slide 10: AiSee gift from B.P. De Silva Holdings, NUS News, 5 February 2024. Video: SG Enable's AiSee film.</p>
-<p hidden>Slide 11: still from the lab's Haptic Chair and SoundFloor film. Figures are illustrative: assumes 4% of the endowment funds research each year, so endowment needed = yearly cost ÷ 4%. Approximate annual costs: research engineer S$90K, PhD student S$100K, research fellow S$130K.</p>
-<p>Slide 11: project photos from the Haptic Chair film, the SG Enable AiSee film and iTILES. Each project team (research engineer ~S$90K, PhD student ~S$100K, research fellow ~S$130K) costs about S$320K a year, so an S$8M gift funds one team; the yearly amount fills roles in order (deaf, blind, autism). NUS invests the gift and guarantees 4% of it a year for the lab's research; the slider sets the gift from S$100K to S$25M (S$2.5M and S$100,000 a year to start).</p>
+<p>Slide 1: vision board photos from Unsplash (free licence): Snowscat (Patagonia), Kristel Hayes (sailing), Tony Pham (cyclists), James Pere (Kyoto), Pang Yuhao (graduation).</p>
+<p>Slide 2: moments from the lab's Haptic Chair film (2011), SG Enable's AiSee film (Claire Teo) and the MuSS-Bits award film (Sri Lanka).</p>
+<p>Slide 3: Metro NZ, 2018; SIGMM Records, 2017; "About Suranga", en.intimidated.info. Video: Suranga's talk in Melbourne.</p>
+<p>Slide 4: quote (shortened) from Suranga Nanayakkara, <i>Intimidated? The lecture I never gave</i> (with Hanjun Wu). Portrait and cover: the lab.</p>
+<p>Slide 5: video from CNA's coverage of AiSee.</p>
+<p>Slide 6: quote from the Haptic Chair study, ACM CHI 2009. Video and daily use for 15 years: the lab's Haptic Chair film at Dr. Reijntjes School for the Deaf.</p>
+<p>Slide 7: SoundFloor at Dr. Reijntjes School for the Deaf, Sri Lanka (ahlab.org). SwimSight at the 2nd National Deaf Games, Singapore, 2016 (ahlab.org; Straits Times, 2017).</p>
+<p>Slide 8: Marama Bowler on MuSS-Bits, University of Auckland, 28 August 2019.</p>
+<p>Slide 9: Kiwrious brochure (4,200 sensors, 40 schools, 1,575+ inquiries). Classroom video: Panmure Bridge School, Auckland.</p>
+<p>Slide 10: iTILES user study report, Augmented Human Lab, NUS, December 2024 (therapist interview).</p>
+<p>Slide 11: 26 PhDs and 100+ researchers trained, lab records.</p>
+<p>Slide 12: AiSee gift from B.P. De Silva Holdings, NUS News, 5 February 2024. Video: SG Enable's AiSee film.</p>
+<p hidden>Slide 13: still from the lab's Haptic Chair and SoundFloor film. Figures are illustrative: assumes 4% of the endowment funds research each year, so endowment needed = yearly cost ÷ 4%. Approximate annual costs: research engineer S$90K, PhD student S$100K, research fellow S$130K.</p>
+<p>Slide 13: project photos from the Haptic Chair film, the SG Enable AiSee film and iTILES. Each project team (research engineer ~S$90K, PhD student ~S$100K, research fellow ~S$130K) costs about S$320K a year, so an S$8M gift funds one team; the yearly amount fills roles in order (deaf, blind, autism). NUS invests the gift and guarantees 4% of it a year for the lab's research; the slider sets the gift from S$100K to S$25M (S$2.5M and S$100,000 a year to start).</p>
 <p>Photos: ahlab.org and the lab's own deck.</p></aside>
 <nav class="ctl" aria-label="Slide controls"><button id="src" aria-expanded="false" style="font-size:13px;padding:0 14px">Sources</button><span id="n" aria-live="polite"></span><button id="p" aria-label="Previous slide">‹</button><button id="x" aria-label="Next slide">›</button></nav>
 <script>
@@ -477,7 +567,7 @@ nav.ctl{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom))}
 const PEOPLE=["adrian-robertson.jpg", "alaeddin-nassani.jpg", "alexandru-dancu.jpg", "ariel-ong.jpg", "attila-victor-achenbach.jpg", "beniel-thileepan.jpg", "benjamin-petry.jpg", "bernd-ploderer.jpg", "bige-tuncer.jpg", "buddhishan-manamperi.jpg", "chamod-weerasinghe.jpg", "chanaka-singhabahu.jpg", "chen-zhou.jpg", "chionh-chang-yin.jpg", "chitralekha-gupta.jpg", "connie-liu.jpg", "daniel-wessolek.jpg", "danielle-lottridge.jpg", "dawn-garbett.jpg", "deepthika-de-silva.jpg", "dinithi-dissanayake.jpg", "dixon-prem-daniel.jpg", "elen-sargsyan.jpg", "elizabeth-taylor.jpg", "erik-wilhelm.jpg", "fiona-taimana.jpg", "foong-shaohui.jpg", "frank-vetere.jpg", "gabriela-vega.jpg", "hannah-qiao.jpg", "harini-krishnan.jpg", "hussel-suriyaarachchi.jpg", "hyowon-lee.jpg", "ibnu-taimiyyah-bin-adam.jpg", "jaliya-kodithuwakku.jpg", "jiashuo-cao.jpg", "jochen-huber.jpg", "juan-pablo-forero-cortes.jpg", "jurgen-steimle.jpg", "katja-holtta-otto.jpg", "lonce-wyse.jpg", "mark-billinghurst.jpg", "masahiko-inami.jpg", "michelle-wu.jpg", "moritz-messerschmidt.jpg", "nadia-aritonang.jpg", "nuwan-tharaka-perera.jpg", "ovindu-atukorala.jpg", "pablo-g-c.jpg", "pattie-maes.jpg", "paul-denny.jpg", "peter-cleveland.jpg", "phoebe-chua.jpg", "pol-pla-i-conesa.jpg", "pranav-mistry.jpg", "praveen-sasikumar.jpg", "preethi-k-m-ramanujam.jpg", "priambudi-lintang-bagaskara.jpg", "priyashri-sridhar.jpg", "punyawee-anunpattana.jpg", "qin-wu.jpg", "robin-mayer.jpg", "roger-boldu.jpg", "roy-shilkrot.jpg", "ryo-hajika.jpg", "samitha-elvitigala.jpg", "sanjay-pushparajan.jpg", "sanjay-saha.jpg", "sankha-cooray.jpg", "shamane-siriwardhana.jpg", "shanaka-ransiri.jpg", "shaveen-silva.jpg", "shreyas-sridhar.jpg", "sonia-dupuch.jpg", "soundarya-ramesh.jpg", "suranga-nanayakkara.jpg", "suveen-ellawela.jpg", "takahiro-masuda.jpg", "thavishi-illandara.jpg", "thisum-buddhika.jpg", "thomas-schroepfer.jpg", "timothy-antoni.jpg", "tomoya-sasaki.jpg", "uwe-rieger.jpg", "vaishnavi-yadav.jpg", "vanessa-tang.jpg", "vipula-dissanayake.jpg", "wong-meng-ee.jpg", "yadeesha-weerasinghe.jpg", "yasith-samaradivakara.jpg", "yeo-kian-peen.jpg", "yifei-luo.jpg", "yinan-liu.jpg", "yize-wei.jpg", "yow-wei-quin.jpg", "yvonne-chua.jpg"];
 const faces=document.getElementById('faces');
 const fx=[...PEOPLE,...PEOPLE].slice(0,144);
-faces.innerHTML=fx.map(f=>`<img src="img/p/${f}" alt="" loading="lazy">`).join('');
+faces.innerHTML=fx.map(f=>`<img src="img/p/${f}" alt="" loading="lazy" style="--d:${(Math.random()*1.6).toFixed(2)}s">`).join('');
 const pth=k=>{const live='#B79BFF',faint='rgba(244,240,248,.35)';
   if(k===10){const Y=184,ox=420;let o=`<svg class="pth" viewBox="0 0 1000 214" aria-hidden="true"><line x1="0" y1="${Y}" x2="${ox}" y2="${Y}" stroke="${live}" stroke-width="6"/>`;
     for(let i=0;i<20;i++){const sx=520+((i*137)%9)*57,sy=16+((i*71)%176);
@@ -489,28 +579,12 @@ const pth=k=>{const live='#B79BFF',faint='rgba(244,240,248,.35)';
   o+=`<line x1="0" y1="${Y}" x2="${x(k)}" y2="${Y}" stroke="${live}" stroke-width="6"/>`;
   for(let j=1;j<=4;j++)o+=`<circle cx="${x(j)}" cy="${Y}" r="${j===k?13:6}" fill="${j<=k?live:faint}"/>`;
   return o+`<circle cx="${x(k)}" cy="${Y}" r="26" fill="none" stroke="${live}" stroke-opacity=".5" stroke-width="3"/></svg>`};
-const Y=820,X0=110,X1=1490,last=4,xs=k=>X0+(X1-X0)*(k-1)/(last-1);
-for(const s of document.querySelectorAll('.s')){
-  const k=+s.dataset.step;if(k<0)continue;
-  const live='#B79BFF',faint='rgba(244,240,248,.35)';
-  let o='<svg class="thread" viewBox="0 0 1600 900" aria-hidden="true">';
-  if(k===0){o+=`<line x1="0" y1="${Y}" x2="1600" y2="${Y}" stroke="${faint}" stroke-width="2" stroke-dasharray="4 10"/><circle cx="${X0}" cy="${Y}" r="12" fill="${live}"/><circle cx="${X0}" cy="${Y}" r="26" fill="none" stroke="${live}" stroke-opacity=".5" stroke-width="2"/>`}
-  else if(k<=last){const x=xs(k);
-    o+=`<line x1="0" y1="${Y}" x2="1600" y2="${Y}" stroke="${faint}" stroke-width="2" stroke-dasharray="4 10"/><line x1="0" y1="${Y}" x2="${x}" y2="${Y}" stroke="${live}" stroke-width="4"/>`;
-    for(let j=1;j<=last;j++)o+=`<circle cx="${xs(j)}" cy="${Y}" r="${j===k?13:5}" fill="${j<=k?live:faint}"/>`;
-    o+=`<circle cx="${x}" cy="${Y}" r="26" fill="none" stroke="${live}" stroke-opacity=".5" stroke-width="2"/>`}
-  else{const big=k===13,ox=big?800:1000,n=big?40:22;
-    o+=`<line x1="0" y1="${Y}" x2="${ox}" y2="${Y}" stroke="${live}" stroke-width="4"/>`;
-    for(let i=0;i<n;i++){const sx=big?40+(i*97)%1520:1060+((i*137)%7)*72,sy=big?610+(i*211)%170:540+((i*71)%300);
-      o+=`<path class="grow" d="M${ox} ${Y} C ${ox+120} ${Y}, ${sx-160} ${sy}, ${sx} ${sy}" fill="none" stroke="${live}" stroke-opacity=".55" stroke-width="2"/><circle cx="${sx}" cy="${sy}" r="${4+(i%3)*2}" fill="${live}"/>`}
-    o+=`<circle cx="${ox}" cy="${Y}" r="13" fill="${live}"/>`}
-  s.insertAdjacentHTML('beforeend',o+'</svg>');
-  const tx=s.querySelector('.tx');if(tx)tx.insertAdjacentHTML('afterbegin',pth(k));
-}
 const deck=document.getElementById('deck'),slides=[...deck.children].filter(w=>!w.hidden),n=document.getElementById('n');
 let cur=0;
+const prog=document.createElement('div');prog.className='prog';prog.setAttribute('aria-hidden','true');prog.innerHTML=slides.map(()=>'<i></i>').join('');document.body.appendChild(prog);
+const segs=[...prog.children],paintProg=()=>segs.forEach((g,i)=>g.classList.toggle('on',i<=cur));paintProg();
 const go=i=>{cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',block:'start',inline:'start'})};
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);e.target.querySelector('.s').classList.add('seen');n.textContent=(cur+1)+' / '+slides.length}},{root:deck,threshold:[.6]});
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);e.target.querySelector('.s').classList.add('seen');n.textContent=(cur+1)+' / '+slides.length;paintProg()}},{root:deck,threshold:[.6]});
 slides.forEach(s=>io.observe(s));
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vio=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&e.intersectionRatio>.5&&!rm){v.play().catch(()=>{})}else{v.pause()}}},{root:deck,threshold:[0,.5]});
